@@ -1189,7 +1189,7 @@ dependencies = [
 
 [[package]]
 name = "facet-egui"
-version = "0.36.0"
+version = "0.38.0"
 dependencies = [
  "color-eyre",
  "derive_more",
