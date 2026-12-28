@@ -141,7 +141,7 @@ impl<'mem, 'facet> FacetProbe<'mem, 'facet> {
     /// Use this when the probe can move in the UI hierarchy (e.g. draggable tabs),
     /// so collapse/expand state remains stable.
     pub fn with_id_source(mut self, id_source: impl core::hash::Hash + Debug) -> Self {
-        self.id = Some(Id::new(id_source));
+        self.id = Some(Id::unique(id_source));
         self
     }
 
@@ -264,7 +264,7 @@ impl<'mem, 'facet> FacetProbe<'mem, 'facet> {
         let ptr_salt = maybe_mut.as_peek().data().as_byte_ptr() as usize;
         let probe_id = self
             .id
-            .unwrap_or_else(|| Id::new(("facet_egui::probe", ptr_salt)));
+            .unwrap_or_else(|| Id::unique(("facet_egui::probe", ptr_salt)));
         let mut r = ui
             .push_id(probe_id, |ui| {
                 let child_ui = &mut ui.new_child(
